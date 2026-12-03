@@ -300,7 +300,7 @@ body {
 .long-term dl { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .long-term dl div { display: block; padding: .1rem; border: 0; }
 .long-term dd { text-align: left; }
-.long-term .yearly-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .3rem; }
+.long-term .yearly-grid { gap: .3rem; }
 .long-term .year-interest { gap: .05rem; padding: .25rem .35rem; }
 .long-term .year-interest span { font-size: .62rem; }
 .long-term .year-interest strong { font-size: .66rem; }
@@ -400,7 +400,7 @@ dd { margin: 0; text-align: right; font-weight: 650; font-variant-numeric: tabul
 
 .yearly-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: .4rem;
 }
 
@@ -418,7 +418,13 @@ dd { margin: 0; text-align: right; font-weight: 650; font-variant-numeric: tabul
 }
 
 .year-interest span { color: var(--muted); font-size: .68rem; }
-.year-interest strong { max-width: 100%; color: var(--interest); font-size: .7rem; white-space: nowrap; }
+.year-interest strong {
+  display: block;
+  max-width: 100%;
+  color: var(--interest);
+  font-size: .7rem;
+  white-space: nowrap;
+}
 
 .empty {
   margin: 0;
@@ -458,18 +464,14 @@ dd { margin: 0; text-align: right; font-weight: 650; font-variant-numeric: tabul
   .rate-option { padding-inline: .55rem; font-size: .79rem; }
   .duration-input span { padding-right: .5rem; }
   .result-layout { grid-template-columns: 1fr; gap: .9rem; }
-  .yearly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yearly-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .long-term .result-summary { grid-template-columns: minmax(0, 1fr); }
   .long-term .method-name,
   .long-term .emi-highlight,
   .long-term .bar,
   .long-term dl { grid-column: 1; grid-row: auto; }
   .long-term dl { grid-template-columns: 1fr; gap: .3rem; }
-  .long-term .yearly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1100px) {
-  .yearly-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .long-term .yearly-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 }
 
 @media (min-width: 1100px) and (max-height: 760px) {
