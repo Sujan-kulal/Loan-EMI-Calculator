@@ -1,0 +1,502 @@
+:root {
+  color-scheme: light;
+  --paper: #f1f6f2;
+  --surface: #ffffff;
+  --surface-soft: #f7faf8;
+  --summary: #eef7f1;
+  --ink: #173328;
+  --muted: #687a70;
+  --line: #dce7df;
+  --accent: #14764e;
+  --accent-strong: #0c5d3b;
+  --interest: #c94343;
+  --danger: #b52e3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #111b16;
+    --surface: #1c2a22;
+    --surface-soft: #202f27;
+    --summary: #223b2d;
+    --ink: #eff7f1;
+    --muted: #a7b9ad;
+    --line: #3a5143;
+    --accent: #68c995;
+    --accent-strong: #8bd9ae;
+    --interest: #f08080;
+    --danger: #ff9a9a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+#root {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: .5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(32, 132, 82, .13), transparent 30rem),
+    radial-gradient(ellipse at 90% 90%, rgba(201, 67, 67, .08), transparent 26rem),
+    var(--paper);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.emi {
+  position: relative;
+  width: 100%;
+  max-width: 1160px;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 28px 80px rgba(24, 57, 39, .12), 0 3px 10px rgba(24, 57, 39, .04);
+  animation: card-enter .55s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.emi::before {
+  position: absolute;
+  top: -150px;
+  right: -120px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(20, 118, 78, .1), rgba(201, 67, 67, .06));
+  content: "";
+  pointer-events: none;
+}
+
+.calculator-header {
+  position: relative;
+  margin-bottom: .8rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .45rem;
+  color: var(--accent);
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+}
+
+.eyebrow::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.emi h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.emi h1 span { color: var(--accent); }
+
+.intro {
+  margin: .45rem 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.field { min-width: 0; margin-bottom: .15rem; }
+.field label,
+.field-title {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem 1rem;
+}
+
+.rate-method {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rate-method legend {
+  grid-column: 1 / -1;
+  margin-bottom: .05rem;
+  padding: 0;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+.rate-option {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--muted);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: .86rem;
+  font-weight: 550;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.rate-option.selected {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--summary);
+}
+
+.rate-option.flat.selected {
+  border-color: var(--interest);
+  color: var(--interest);
+  background: color-mix(in srgb, var(--interest) 7%, var(--surface));
+}
+
+.emi .rate-option input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.rate-option.flat input { accent-color: var(--interest); }
+
+.emi .rate-option input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.rate-option:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.emi input,
+.emi select {
+  width: 100%;
+  min-width: 0;
+  padding: .7rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink);
+  background: var(--surface-soft);
+  font: inherit;
+  font-size: .95rem;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.emi input:hover,
+.emi select:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+.emi input:focus-visible,
+.emi select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.emi input[aria-invalid="true"] { border-color: var(--danger); }
+.tenure { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.error { min-height: 1.05rem; margin: .25rem 0 .1rem; color: var(--danger); font-size: .76rem; }
+
+.duration-input {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.duration-input:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.duration-input.invalid { border-color: var(--danger); }
+
+.duration-input input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.duration-input input:hover { border: 0; }
+.duration-input input:focus-visible { border: 0; background: transparent; box-shadow: none; }
+
+.duration-input span {
+  padding: 0 .7rem 0 .25rem;
+  color: var(--muted);
+  font-size: .73rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.result {
+  min-height: 110px;
+  margin-top: .55rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.result-content { animation: result-enter .4s cubic-bezier(.2, .8, .2, 1) both; }
+
+.result-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, .8fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.result-layout.long-term {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+}
+
+.long-term .result-summary {
+  display: grid;
+  grid-template-columns: minmax(200px, .8fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 0 1rem;
+  padding: .7rem .9rem;
+}
+
+.long-term .method-name { grid-column: 1; grid-row: 1; justify-self: start; margin: 0 0 .25rem; }
+.long-term .emi-highlight { grid-column: 1; grid-row: 2 / 4; padding: 0; border: 0; }
+.long-term .bar { grid-column: 2; grid-row: 1; margin: .2rem 0 .4rem; }
+.long-term dl { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.long-term dl div { display: block; padding: .1rem; border: 0; }
+.long-term dd { text-align: left; }
+.long-term .yearly-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .3rem; }
+.long-term .year-interest { gap: .05rem; padding: .25rem .35rem; }
+.long-term .year-interest span { font-size: .62rem; }
+.long-term .year-interest strong { font-size: .66rem; }
+
+.result-summary {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
+  border-radius: 16px;
+  background: var(--summary);
+}
+
+.method-name {
+  display: inline-flex;
+  margin: 0 0 .75rem;
+  padding: .28rem .55rem;
+  border-radius: 999px;
+  color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  font-size: .7rem;
+  font-weight: 650;
+}
+
+.method-name.flat {
+  color: var(--interest);
+  background: color-mix(in srgb, var(--interest) 9%, var(--surface));
+}
+
+.emi-highlight {
+  min-width: 0;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 15%, var(--line));
+  container-type: inline-size;
+}
+
+.label { margin: 0; color: var(--muted); font-size: .8rem; }
+
+.emi-value {
+  max-width: 100%;
+  margin: .15rem 0 0;
+  color: var(--accent-strong);
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+
+.emi-value.compact {
+  font-size: clamp(1rem, 6cqw, 1.7rem);
+  white-space: nowrap;
+}
+
+.bar {
+  height: 8px;
+  margin: .85rem 0 .55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--interest);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .45s cubic-bezier(.2, .8, .2, 1);
+  animation: bar-enter .6s ease-out both;
+}
+
+dl { margin: 0; }
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .43rem .1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 12%, var(--line));
+  font-size: .83rem;
+}
+
+dl div:last-child { border-bottom: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.interest-value { color: var(--interest); }
+
+.yearly-interest {
+  min-width: 0;
+  padding: .1rem 0;
+}
+
+.yearly-interest h2 {
+  margin: .1rem 0 .6rem;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.yearly-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .4rem;
+}
+
+.year-interest {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .18rem;
+  padding: .42rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.year-interest span { color: var(--muted); font-size: .68rem; }
+.year-interest strong { max-width: 100%; color: var(--interest); font-size: .7rem; white-space: nowrap; }
+
+.empty {
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  text-align: center;
+  animation: fade-in .25s ease both;
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes result-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bar-enter {
+  from { width: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  body { padding: .65rem; }
+  .emi { border-radius: 18px; }
+  .form { grid-template-columns: 1fr; gap: .35rem; }
+  .rate-method { gap: .4rem; }
+  .rate-option { padding-inline: .55rem; font-size: .79rem; }
+  .duration-input span { padding-right: .5rem; }
+  .result-layout { grid-template-columns: 1fr; gap: .9rem; }
+  .yearly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .long-term .result-summary { grid-template-columns: minmax(0, 1fr); }
+  .long-term .method-name,
+  .long-term .emi-highlight,
+  .long-term .bar,
+  .long-term dl { grid-column: 1; grid-row: auto; }
+  .long-term dl { grid-template-columns: 1fr; gap: .3rem; }
+  .long-term .yearly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .yearly-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) and (max-height: 760px) {
+  .emi { padding-block: 1rem; }
+  .calculator-header { margin-bottom: .55rem; }
+  .emi h1 { font-size: 1.8rem; }
+  .intro { margin-top: .25rem; font-size: .85rem; }
+  .form { row-gap: .5rem; }
+  .rate-option { min-height: 38px; padding-block: .4rem; }
+  .emi input,
+  .emi select { padding-block: .55rem; }
+  .error { min-height: .65rem; font-size: .7rem; }
+  .result { margin-top: .3rem; padding-top: .7rem; }
+  .long-term .result-summary { padding: .5rem .7rem; }
+  .long-term .yearly-interest h2 { margin-bottom: .35rem; }
+  .long-term .yearly-grid { gap: .2rem .3rem; }
+  .long-term .year-interest { gap: 0; padding: .1rem .15rem; }
+  .long-term .year-interest span { font-size: .58rem; line-height: 1; }
+  .long-term .year-interest strong { font-size: .56rem; line-height: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi,
+  .result-content,
+  .empty { animation: none; }
+  .rate-option,
+  .emi input,
+  .emi select { transition: none; }
+  .bar span { transition: none; animation: none; }
+}
